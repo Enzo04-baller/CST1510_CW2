@@ -47,10 +47,7 @@ def tidy_data(df):
     df = df.rename(columns=RENAME)
     df = df[KEEP]
     df = df.dropna(subset=MUST_HAVE)
-    return df
-    df = df[KEEP]
-    df = df.dropna(subset=MUST_HAVE)
-    return df
+    return df   
 
 
 def save_data(df, path):
