@@ -6,3 +6,5 @@ __pycache__/
 DATA/users.txt
 DATA/app.db
 practice/
+.streamlit/secrets.toml
+DATA/app.db.backup

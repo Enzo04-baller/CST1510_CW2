@@ -24,7 +24,7 @@ def log_out():
     st.session_state["logged_in"] = False
     st.session_state["username"] = ""
     st.session_state["role"] = ""
-
+    st.session_state.pop("messages", None)
 
 def require_login():
     """Protect pages that need a login."""
