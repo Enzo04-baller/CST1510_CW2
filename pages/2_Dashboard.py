@@ -1,6 +1,6 @@
 
 import streamlit as st
-
+from app_model.covid_data import CovidData
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
@@ -25,10 +25,11 @@ selected = st.selectbox(
 if selected != "All":
     df = df[df["continent"] == selected]
 
+covid = CovidData(df)
 col1, col2, col3, col4 = st.columns(4)
 
-col1.metric("Total Cases", f"{df['cases'].sum():,.0f}")
-col2.metric("Total Deaths", f"{df['deaths'].sum():,.0f}")
+col1.metric("Total Cases", f"{covid.total_cases():,.0f}")
+col2.metric("Total Deaths", f"{covid.total_deaths():,.0f}")
 col3.metric("Total Recovered", f"{df['recovered'].sum():,.0f}")
 col4.metric("Active Cases", f"{df['active'].sum():,.0f}")
 
