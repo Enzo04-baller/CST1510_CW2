@@ -8,3 +8,4 @@ DATA/app.db
 practice/
 .streamlit/secrets.toml
 DATA/app.db.backup
+DATA/app.db.backup*
